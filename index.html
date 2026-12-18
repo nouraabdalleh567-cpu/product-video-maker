@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>استوديو إعلانات المنتجات — مونتاج ذكي</title>
+  <title>استوديو إعلانات المنتجات — نصوص حركية ذكية</title>
   <style>
     :root {
       --bg: #070b14;
@@ -54,7 +54,7 @@
     .form-group { margin-bottom: 14px; }
     label { display: block; font-size: 0.88rem; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
 
-    input[type="text"], input[type="file"], select {
+    input[type="text"], input[type="file"], select, textarea {
       width: 100%;
       padding: 11px 13px;
       border-radius: 12px;
@@ -63,9 +63,11 @@
       color: var(--text);
       font-size: 0.93rem;
       outline: none;
+      font-family: inherit;
     }
 
-    input:focus, select:focus { border-color: var(--accent); }
+    textarea { min-height: 76px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
 
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
@@ -130,21 +132,21 @@
   <div class="container">
     <header>
       <h1>استوديو إعلانات المنتجات <span>Pro</span></h1>
-      <p>إخراج سينمائي تلقائي (12 ثانية فأكثر)، قصة عربية متناسقة مع كل مشهد، وموسيقى + مؤثرات انتقال</p>
+      <p>تعرّف ذكي على المنتج وشرحه، نصوص عربية حركية متجددة، وإخراج سينمائي</p>
     </header>
 
     <div class="grid">
       <div class="panel">
-        <h2>1. إعداد القصة والمشاهد</h2>
+        <h2>1. هوية المنتج والكتابة الحركية</h2>
 
         <div class="form-group">
-          <label for="imageInput">صور المنتج (صورة واحدة كافية وسيولّد لها مشاهد متعددة)</label>
+          <label for="imageInput">صور المنتج (صورة واحدة كافية)</label>
           <input type="file" id="imageInput" accept="image/*" multiple />
           <div id="thumbs" class="thumbs"></div>
         </div>
 
         <div id="analysisBox" class="analysis-box">
-          بانتظار رفع صورة لتحليل الألوان والإضاءة واقتراح نبرة الإعلان...
+          بانتظار رفع صورة لتحليل الألوان واقتراح التصنيف والرسالة الإعلانية...
         </div>
 
         <div class="row-2">
@@ -161,6 +163,11 @@
               <option value="care">صحة وعناية</option>
             </select>
           </div>
+        </div>
+
+        <div class="form-group">
+          <label for="productDesc">وصف أو أهم ميزة (يساعد البرنامج على كتابة شرح منسجم)</label>
+          <textarea id="productDesc" placeholder="مثال: بطارية تدوم أسبوعاً، مقاوم للماء، قياس نبض دقيق، شاشة واضحة تحت الشمس"></textarea>
         </div>
 
         <div class="row-2">
@@ -180,11 +187,11 @@
 
         <div class="row-2">
           <div class="form-group">
-            <label for="musicMood">نوع الموسيقى</label>
-            <select id="musicMood">
-              <option value="hype">حماسي تجاري (إيقاع + انتقالات)</option>
-              <option value="luxury">فاخر هادئ (أوتار ناعمة)</option>
-              <option value="clean">عصري نظيف (نبض خفيف)</option>
+            <label for="textStyle">أسلوب حركة الكتابة</label>
+            <select id="textStyle">
+              <option value="kinetic">انزلاق نبضي + شارة ميزة</option>
+              <option value="editorial">افتتاحية فاخرة + خط مضيء</option>
+              <option value="punchy">إيقاع إعلاني سريع</option>
             </select>
           </div>
           <div class="form-group">
@@ -196,19 +203,29 @@
           </div>
         </div>
 
-        <div class="form-group">
-          <label for="customAudio">موسيقى خلفية من جهازك (اختياري — يتفوق على الموسيقى التلقائية)</label>
-          <input type="file" id="customAudio" accept="audio/*" />
+        <div class="row-2">
+          <div class="form-group">
+            <label for="musicMood">نوع الموسيقى</label>
+            <select id="musicMood">
+              <option value="hype">حماسي تجاري</option>
+              <option value="luxury">فاخر هادئ</option>
+              <option value="clean">عصري نظيف</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="customAudio">ملف صوتي مخصص (اختياري)</label>
+            <input type="file" id="customAudio" accept="audio/*" />
+          </div>
         </div>
 
-        <button id="renderBtn" class="btn btn-primary">🎬 إنتاج الفيديو السينمائي</button>
+        <button id="renderBtn" class="btn btn-primary">🎬 إنتاج الفيديو بالكتابة الحركية</button>
         <a id="downloadLink" class="btn btn-success" download="product-story.webm">⬇️ تحميل الفيديو النهائي</a>
       </div>
 
       <div class="panel preview-wrap">
-        <h2 style="align-self: flex-start;">2. المعاينة السينمائية</h2>
+        <h2 style="align-self: flex-start;">2. المعاينة الحية</h2>
         <canvas id="stageCanvas" width="720" height="1280"></canvas>
-        <div id="statusText" class="status">ارفع صورة منتجك لبدء التحليل والمعاينة.</div>
+        <div id="statusText" class="status">ارفع صورة منتجك وعدّل الوصف لترى النصوص تتحرك.</div>
       </div>
     </div>
   </div>
@@ -219,9 +236,11 @@
     const thumbsEl = document.getElementById("thumbs");
     const analysisBox = document.getElementById("analysisBox");
     const productNameEl = document.getElementById("productName");
+    const productDescEl = document.getElementById("productDesc");
     const productPriceEl = document.getElementById("productPrice");
     const categorySelect = document.getElementById("categorySelect");
     const durationSelect = document.getElementById("durationSelect");
+    const textStyleSelect = document.getElementById("textStyle");
     const musicMood = document.getElementById("musicMood");
     const aspectSelect = document.getElementById("aspectSelect");
     const renderBtn = document.getElementById("renderBtn");
@@ -231,43 +250,110 @@
     const ctx = canvas.getContext("2d");
 
     const CAMERA_MODES = [
-      { name: "لقطة افتتاحية", zoom: 1.06, panX: 0, panY: 0, tilt: 0 },
-      { name: "تقريب تفصيلي", zoom: 1.32, panX: -36, panY: -24, tilt: -0.015 },
-      { name: "مسح جانبي", zoom: 1.18, panX: 48, panY: 12, tilt: 0.018 },
-      { name: "زاوية علوية", zoom: 1.24, panX: 0, panY: -38, tilt: 0.01 },
-      { name: "إطار ختامي", zoom: 1.04, panX: 0, panY: 18, tilt: 0 }
+      { zoom: 1.07, panX: 0, panY: 0, tilt: 0 },
+      { zoom: 1.28, panX: -28, panY: -18, tilt: -0.012 },
+      { zoom: 1.18, panX: 34, panY: 10, tilt: 0.014 },
+      { zoom: 1.22, panX: 0, panY: -26, tilt: 0.008 },
+      { zoom: 1.05, panX: 0, panY: 12, tilt: 0 }
     ];
 
-    const STORY_SCRIPTS = {
+    const CATEGORY_COPY = {
       tech: [
-        "تصميم عملي يواكب يومك",
-        "دقة استجابة وسرعة في الأداء",
-        "تفاصيل مدروسة لراحة مستمرة",
-        "جاهز للاستخدام اليومي المكثف"
+        "استجابة سريعة وتجربة استخدام سلسة",
+        "مصمم ليتحمل ضغط يومك دون تراجع",
+        "توازن عملي بين الدقة والراحة",
+        "ترقية ذكية تستحق التجربة"
       ],
       luxury: [
-        "حضور يلفت النظر من أول ثانية",
-        "لمسات تشطيب تبرز الذوق الرفيع",
-        "توازن مثالي بين الفخامة والبساطة",
-        "قطعة تبقى معك في كل مناسبة"
+        "حضور لافت يبدأ من التفاصيل الدقيقة",
+        "لمسة تشطيب تمنحك ثقة فورية",
+        "أناقة متزنة تناسب النهار والسهرات",
+        "اختيار يبقى معك طويلاً"
       ],
       fashion: [
-        "إطلالة متجددة بتنسيق واضح",
-        "خامة مريحة وحركة انسيابية",
-        "سهل التنسيق مع خزانتك اليومية",
-        "اختيار عملي بثقة كاملة"
+        "قصة متناسقة تمنحك إطلالة واضحة",
+        "خامة مريحة تتحرك معك بسهولة",
+        "سهل التنسيق مع مختلف إطلالاتك",
+        "حضور عملي بأقل مجهود"
       ],
       care: [
-        "عناية لطيفة بنتائج ملموسة",
-        "تركيبة متوازنة تناسب الروتين اليومي",
-        "إحساس بالانتعاش والنقاء",
-        "استثمر في راحتك كل يوم"
+        "عناية مدروسة تمنحك إحساساً صافياً",
+        "تركيبة لطيفة تناسب الروتين اليومي",
+        "نتيجة ملموسة مع استمرارية الاستخدام",
+        "دلّل نفسك بعناية تليق بك"
       ]
     };
 
+    const KEYWORD_HINTS = [
+      { keys: ["بطارية", "شحن", "يدوم", "ساعة"], badge: "عمر تشغيل طويل", line: "بطارية واعتمادية تدوم لساعات أطول" },
+      { keys: ["ماء", "مقاوم", "ضد الماء", "سباحة"], badge: "مقاوم للماء", line: "حماية عملية أمام الرطوبة والظروف اليومية" },
+      { keys: ["عطر", "فوحان", "ثبات", "عود", "مسك"], badge: "ثبات وفوحان", line: "تركيبة عطرية تترك أثراً واضحاً" },
+      { keys: ["ترطيب", "بشرة", "شعر", "نضارة", "طبيعي"], badge: "عناية لطيفة", line: "راحة وترطيب يظهران مع الاستخدام" },
+      { keys: ["خفيف", "مريح", "قطن", "مرن"], badge: "راحة فائقة", line: "خفة ومرونة تشعر بهما منذ اللحظة الأولى" }
+    ];
+
     let images = [];
-    let dominantHex = "#38bdf8";
+    let dominantRgb = { r: 56, g: 189, b: 248 };
     let customAudioFile = null;
+
+    function easeOutCubic(t) {
+      return 1 - Math.pow(1 - clamp01(t), 3);
+    }
+
+    function easeOutBack(t) {
+      const c1 = 1.4;
+      const c3 = c1 + 1;
+      const x = clamp01(t) - 1;
+      return 1 + c3 * Math.pow(x, 3) + c1 * Math.pow(x, 2);
+    }
+
+    function clamp01(v) {
+      return Math.max(0, Math.min(1, v));
+    }
+
+    function inferProductStory(name, desc, category) {
+      const combined = `${name} ${desc}`.toLowerCase();
+      const matched = [];
+      for (const item of KEYWORD_HINTS) {
+        if (item.keys.some((k) => combined.includes(k))) {
+          matched.push(item);
+        }
+      }
+
+      const descParts = desc
+        .split(/[،,.\n•\-]+/)
+        .map((s) => s.trim())
+        .filter((s) => s.length >= 4);
+
+      const baseLines = CATEGORY_COPY[category] || CATEGORY_COPY.tech;
+      const beats = [];
+
+      // المشهد 1: تعريف سريع بالمنتج
+      beats.push({
+        badge: matched[0]?.badge || "إصدار مختار",
+        line: descParts[0] || baseLines[0]
+      });
+
+      // المشاهد الوسطى: شرح المميزات المستخرجة من الوصف أو التصنيف
+      for (let i = 1; i < 6; i++) {
+        const hint = matched[i % Math.max(1, matched.length)];
+        const part = descParts[i];
+        beats.push({
+          badge: part ? part.slice(0, 26) : (hint?.badge || `ميزة ${i + 1}`),
+          line: part || hint?.line || baseLines[i % baseLines.length]
+        });
+      }
+
+      return beats;
+    }
+
+    function autoDetectCategory(text) {
+      const t = text.toLowerCase();
+      if (/(عطر|ساعة|ذهب|فضة|إكسسوار|عود|مسك|فاخر)/.test(t)) return "luxury";
+      if (/(حذاء|قميص|فستان|عباية|جاكيت|بنطال|أزياء|موضة)/.test(t)) return "fashion";
+      if (/(سيروم|كريم|غسول|شعر|بشرة|عناية|فيتامين|مرطب)/.test(t)) return "care";
+      return "tech";
+    }
 
     function setAspect() {
       if (aspectSelect.value === "square") {
@@ -277,7 +363,7 @@
         canvas.width = 720;
         canvas.height = 1280;
       }
-      renderScene(0, 0.25);
+      renderScene(0, 0.35);
     }
 
     function detectDominantColor(img) {
@@ -290,12 +376,20 @@
       let r = 0, g = 0, b = 0, count = 0;
       for (let i = 0; i < data.length; i += 16) {
         const lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
-        if (lum > 35 && lum < 235) {
+        if (lum > 40 && lum < 230) {
           r += data[i]; g += data[i + 1]; b += data[i + 2]; count++;
         }
       }
-      if (!count) return "#38bdf8";
-      return `rgb(${Math.round(r / count)}, ${Math.round(g / count)}, ${Math.round(b / count)})`;
+      if (!count) return { r: 56, g: 189, b: 248 };
+      return { r: Math.round(r / count), g: Math.round(g / count), b: Math.round(b / count) };
+    }
+
+    function refreshAnalysisBox() {
+      const name = productNameEl.value.trim();
+      const desc = productDescEl.value.trim();
+      const beats = inferProductStory(name, desc, categorySelect.value);
+      const colorCss = `rgb(${dominantRgb.r}, ${dominantRgb.g}, ${dominantRgb.b})`;
+      analysisBox.innerHTML = `✨ <strong>فهم المنتج:</strong> شارة «${beats[0].badge}» • جملة افتتاحية: «${beats[0].line}» <span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${colorCss};vertical-align:middle;margin-right:6px;"></span>`;
     }
 
     imageInput.addEventListener("change", async (e) => {
@@ -306,7 +400,6 @@
       for (const file of files) {
         const url = URL.createObjectURL(file);
         const img = new Image();
-        img.crossOrigin = "anonymous";
         img.src = url;
         await new Promise((r) => { img.onload = r; });
         images.push(img);
@@ -316,23 +409,39 @@
       }
 
       if (images.length > 0) {
-        dominantHex = detectDominantColor(images[0]);
-        const modeNote = images.length === 1
-          ? "صورة واحدة مكتشفة: سيتم توليد 4–6 زوايا كاميرا وحركة تلقائية."
-          : `${images.length} صور مكتشفة: سيتم دمجها بقصة متسلسلة وانتقالات.`;
-        analysisBox.innerHTML = `✨ <strong>تحليل المنتج:</strong> ${modeNote} <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${dominantHex};vertical-align:middle;margin-right:6px;"></span>`;
+        dominantRgb = detectDominantColor(images[0]);
+        categorySelect.value = autoDetectCategory(`${productNameEl.value} ${productDescEl.value}`);
       }
-      renderScene(0, 0.25);
+      refreshAnalysisBox();
+      renderScene(0, 0.35);
     });
 
     customAudioInput.addEventListener("change", (e) => {
       customAudioFile = (e.target.files && e.target.files[0]) || null;
     });
 
-    [aspectSelect, categorySelect, productNameEl, productPriceEl].forEach((el) => {
-      el.addEventListener("change", setAspect);
-      el.addEventListener("input", () => renderScene(0, 0.25));
+    [aspectSelect, categorySelect, textStyleSelect, productNameEl, productDescEl, productPriceEl].forEach((el) => {
+      el.addEventListener("change", () => {
+        refreshAnalysisBox();
+        if (el === aspectSelect) setAspect();
+        else renderScene(0, 0.35);
+      });
+      el.addEventListener("input", () => {
+        refreshAnalysisBox();
+        renderScene(0, 0.35);
+      });
     });
+
+    function drawRoundedRect(x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rad);
+      ctx.arcTo(x + w, y + h, x, y + h, rad);
+      ctx.arcTo(x, y + h, x, y, rad);
+      ctx.arcTo(x, y, x + w, y, rad);
+      ctx.closePath();
+    }
 
     function drawCover(img, zoom, panX, panY, tilt, alpha) {
       const cw = canvas.width, ch = canvas.height;
@@ -353,9 +462,11 @@
     function renderScene(sceneIndex, progress) {
       const cw = canvas.width, ch = canvas.height;
       const cam = CAMERA_MODES[sceneIndex % CAMERA_MODES.length];
-      const lines = STORY_SCRIPTS[categorySelect.value] || STORY_SCRIPTS.tech;
-      const storyLine = lines[sceneIndex % lines.length];
+      const beats = inferProductStory(productNameEl.value, productDescEl.value, categorySelect.value);
+      const beat = beats[sceneIndex % beats.length];
+      const styleMode = textStyleSelect.value;
 
+      // خلفية متدرجة
       const bgGrad = ctx.createLinearGradient(0, 0, cw, ch);
       bgGrad.addColorStop(0, "#080d1a");
       bgGrad.addColorStop(0.55, "#111a2e");
@@ -363,53 +474,106 @@
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, cw, ch);
 
-      const glow = ctx.createRadialGradient(cw * 0.5, ch * 0.42, 40, cw * 0.5, ch * 0.42, cw * 0.65);
-      glow.addColorStop(0, "rgba(56,189,248,0.22)");
+      // إضاءة محيطية من لون المنتج
+      const glow = ctx.createRadialGradient(cw * 0.5, ch * 0.42, 30, cw * 0.5, ch * 0.42, cw * 0.65);
+      glow.addColorStop(0, `rgba(${dominantRgb.r},${dominantRgb.g},${dominantRgb.b},0.28)`);
       glow.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, cw, ch);
 
+      // حركة المنتج
+      const pEase = easeOutCubic(progress);
       if (images.length > 0) {
         const img = images[sceneIndex % images.length];
-        const ease = 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, progress));
-        const zoom = 1 + (cam.zoom - 1) * ease;
-        const panX = cam.panX * (ease - 0.5) * 1.4;
-        const panY = cam.panY * (ease - 0.5) * 1.4;
-        const fadeIn = progress < 0.14 ? progress / 0.14 : 1;
-        drawCover(img, zoom, panX, panY, cam.tilt * ease, fadeIn);
+        const zoom = 1 + (cam.zoom - 1) * pEase;
+        const panX = cam.panX * (pEase - 0.5) * 1.3;
+        const panY = cam.panY * (pEase - 0.5) * 1.3;
+        const imgAlpha = progress < 0.12 ? progress / 0.12 : 1;
+        drawCover(img, zoom, panX, panY, cam.tilt * pEase, imgAlpha);
       }
 
-      ctx.direction = "rtl";
-      ctx.textAlign = "right";
-      ctx.fillStyle = "rgba(7,11,20,0.68)";
-      ctx.fillRect(28, 28, cw - 56, 54);
-      ctx.fillStyle = "#38bdf8";
-      ctx.font = "700 24px system-ui, Segoe UI, Tahoma, sans-serif";
-      ctx.fillText(`مشهد ${sceneIndex + 1} • ${cam.name}`, cw - 46, 63);
-
-      const botGrad = ctx.createLinearGradient(0, ch * 0.58, 0, ch);
+      // قناع سفلي متدرج لقراءة واضحة
+      const botGrad = ctx.createLinearGradient(0, ch * 0.5, 0, ch);
       botGrad.addColorStop(0, "rgba(5,8,17,0)");
-      botGrad.addColorStop(1, "rgba(5,8,17,0.95)");
+      botGrad.addColorStop(0.55, "rgba(5,8,17,0.72)");
+      botGrad.addColorStop(1, "rgba(5,8,17,0.96)");
       ctx.fillStyle = botGrad;
-      ctx.fillRect(0, ch * 0.58, cw, ch * 0.42);
+      ctx.fillRect(0, ch * 0.5, cw, ch * 0.5);
 
+      // توقيت حركي متدرج للنصوص (دخول ثم ثبات ثم خروج ناعم)
+      const exitFade = progress > 0.88 ? 1 - (progress - 0.88) / 0.12 : 1;
+      const badgeT = easeOutBack(progress / 0.28);
+      const titleT = easeOutCubic((progress - 0.08) / 0.30);
+      const lineT = easeOutCubic((progress - 0.20) / 0.34);
+      const priceT = easeOutBack((progress - 0.32) / 0.36);
+
+      const title = (productNameEl.value || "منتجك المميز").trim();
+      const price = (productPriceEl.value || "").trim();
+      const baseY = ch - 120;
+
+      ctx.save();
+      ctx.direction = "rtl";
       ctx.textAlign = "center";
-      const title = productNameEl.value.trim() || "منتجك المميز";
-      const price = productPriceEl.value.trim();
+      ctx.globalAlpha = exitFade;
 
-      ctx.fillStyle = "#f8fafc";
-      ctx.font = "900 48px system-ui, Segoe UI, Tahoma, sans-serif";
-      ctx.fillText(title, cw / 2, ch - 235);
+      // 1. شارة الميزة المتحركة
+      ctx.save();
+      const badgeShiftY = (1 - badgeT) * 32;
+      ctx.globalAlpha = clamp01(progress / 0.22) * exitFade;
+      ctx.font = "800 25px system-ui, Segoe UI, Tahoma, sans-serif";
+      const badgeW = Math.min(cw - 90, ctx.measureText(beat.badge).width + 54);
+      const badgeX = cw / 2 - badgeW / 2;
+      const badgeY = baseY - 235 + badgeShiftY;
+      drawRoundedRect(badgeX, badgeY, badgeW, 46, 23);
+      ctx.fillStyle = "rgba(56,189,248,0.18)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(56,189,248,0.65)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = "#7dd3fc";
+      ctx.fillText(beat.badge, cw / 2, badgeY + 31);
+      ctx.restore();
 
-      ctx.fillStyle = "#38bdf8";
-      ctx.font = "700 32px system-ui, Segoe UI, Tahoma, sans-serif";
-      ctx.fillText(storyLine, cw / 2, ch - 172);
+      // 2. اسم المنتج + خط إضاءة يتمدد
+      ctx.save();
+      const titleOffset = styleMode === "punchy" ? (1 - titleT) * -46 : (1 - titleT) * 34;
+      ctx.globalAlpha = clamp01((progress - 0.06) / 0.22) * exitFade;
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 50px system-ui, Segoe UI, Tahoma, sans-serif";
+      ctx.fillText(title, cw / 2 + titleOffset, baseY - 142);
 
+      const lineW = Math.min(340, cw * 0.55) * titleT;
+      const lineGrad = ctx.createLinearGradient(cw / 2 - lineW / 2, 0, cw / 2 + lineW / 2, 0);
+      lineGrad.addColorStop(0, "transparent");
+      lineGrad.addColorStop(0.5, styleMode === "editorial" ? "#facc15" : "#38bdf8");
+      lineGrad.addColorStop(1, "transparent");
+      ctx.fillStyle = lineGrad;
+      ctx.fillRect(cw / 2 - lineW / 2, baseY - 122, lineW, 4);
+      ctx.restore();
+
+      // 3. جملة الشرح المنسجمة مع المنتج
+      ctx.save();
+      ctx.globalAlpha = clamp01((progress - 0.18) / 0.24) * exitFade;
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "700 31px system-ui, Segoe UI, Tahoma, sans-serif";
+      const lineShift = (1 - lineT) * 26;
+      ctx.fillText(beat.line, cw / 2, baseY - 66 + lineShift);
+      ctx.restore();
+
+      // 4. السعر + دعوة للطلب
       if (price) {
+        ctx.save();
+        const scale = 0.82 + 0.18 * priceT;
+        ctx.globalAlpha = clamp01((progress - 0.30) / 0.24) * exitFade;
+        ctx.translate(cw / 2, baseY + 12);
+        ctx.scale(scale, scale);
         ctx.fillStyle = "#34d399";
-        ctx.font = "800 40px system-ui, Segoe UI, Tahoma, sans-serif";
-        ctx.fillText(`${price} • اطلب الآن`, cw / 2, ch - 102);
+        ctx.font = "900 40px system-ui, Segoe UI, Tahoma, sans-serif";
+        ctx.fillText(`${price} • اطلب الآن`, 0, 0);
+        ctx.restore();
       }
+
+      ctx.restore();
     }
 
     function pickMimeType() {
@@ -419,9 +583,7 @@
         "video/webm"
       ];
       for (const t of candidates) {
-        if (typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported(t)) {
-          return t;
-        }
+        if (typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported(t)) return t;
       }
       return "";
     }
@@ -429,11 +591,8 @@
     async function buildAudioTrack(durationSec, sceneCount) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return { stream: null, stop: () => {} };
-
       const actx = new AudioCtx();
-      if (actx.state === "suspended") {
-        await actx.resume().catch(() => {});
-      }
+      if (actx.state === "suspended") await actx.resume().catch(() => {});
       const dest = actx.createMediaStreamDestination();
 
       try {
@@ -445,19 +604,16 @@
           src.loop = true;
           src.connect(dest);
           src.start(0);
-          return {
-            stream: dest.stream,
-            stop: () => { try { src.stop(); } catch {} actx.close().catch(() => {}); }
-          };
+          return { stream: dest.stream, stop: () => { try { src.stop(); } catch {} actx.close().catch(() => {}); } };
         }
 
         const now = actx.currentTime + 0.05;
         const mood = musicMood.value;
         const chords = mood === "luxury"
-          ? [[220, 277.18, 329.63], [196, 246.94, 293.66], [174.61, 220, 261.63]]
+          ? [[220, 277.18, 329.63], [196, 246.94, 293.66]]
           : mood === "clean"
-            ? [[261.63, 329.63, 392], [220, 261.63, 329.63], [293.66, 369.99, 440]]
-            : [[146.83, 220, 293.66], [174.61, 261.63, 349.23], [196, 293.66, 392]];
+            ? [[261.63, 329.63, 392], [220, 261.63, 329.63]]
+            : [[146.83, 220, 293.66], [174.61, 261.63, 349.23]];
 
         for (let t = 0; t < durationSec; t += 3) {
           const chord = chords[Math.floor(t / 3) % chords.length];
@@ -468,7 +624,7 @@
             osc.type = mood === "luxury" ? "sine" : "triangle";
             osc.frequency.setValueAtTime(freq, now + t);
             gain.gain.setValueAtTime(0.001, now + t);
-            gain.gain.linearRampToValueAtTime(0.035, now + t + Math.min(0.3, segDur * 0.25));
+            gain.gain.linearRampToValueAtTime(0.025, now + t + 0.25);
             gain.gain.linearRampToValueAtTime(0.0008, now + t + segDur);
             osc.connect(gain);
             gain.connect(dest);
@@ -479,23 +635,21 @@
 
         const sceneDur = durationSec / sceneCount;
         for (let i = 1; i < sceneCount; i++) {
-          const t = Math.max(0.05, i * sceneDur - 0.12);
+          const t = Math.max(0.05, i * sceneDur - 0.05);
           const osc = actx.createOscillator();
           const gain = actx.createGain();
           osc.type = "sine";
-          osc.frequency.setValueAtTime(160, now + t);
-          osc.frequency.exponentialRampToValueAtTime(520, now + t + 0.22);
+          osc.frequency.setValueAtTime(190, now + t);
+          osc.frequency.exponentialRampToValueAtTime(420, now + t + 0.16);
           gain.gain.setValueAtTime(0.001, now + t);
-          gain.gain.linearRampToValueAtTime(0.07, now + t + 0.1);
-          gain.gain.linearRampToValueAtTime(0.0008, now + t + 0.26);
+          gain.gain.linearRampToValueAtTime(0.05, now + t + 0.06);
+          gain.gain.linearRampToValueAtTime(0.0008, now + t + 0.18);
           osc.connect(gain);
           gain.connect(dest);
           osc.start(now + t);
-          osc.stop(now + t + 0.28);
+          osc.stop(now + t + 0.2);
         }
-      } catch {
-        // متابعة التسجيل بالصورة فقط إذا تعذر توليد الصوت
-      }
+      } catch {}
 
       return { stream: dest.stream, stop: () => actx.close().catch(() => {}) };
     }
@@ -514,7 +668,7 @@
       const sceneMs = (totalSec * 1000) / sceneCount;
       const totalMs = totalSec * 1000;
 
-      statusText.textContent = `⏳ جاري إنتاج فيديو ${totalSec} ثانية (${sceneCount} مشاهد)...`;
+      statusText.textContent = `⏳ جاري إنتاج فيديو ${totalSec} ثانية بنصوص حركية...`;
 
       let audio = { stream: null, stop: () => {} };
       try {
@@ -523,52 +677,38 @@
 
         const videoStream = canvas.captureStream(30);
         const tracks = [...videoStream.getVideoTracks()];
-        if (audio.stream && audio.stream.getAudioTracks().length) {
-          tracks.push(...audio.stream.getAudioTracks());
-        }
+        if (audio.stream && audio.stream.getAudioTracks().length) tracks.push(...audio.stream.getAudioTracks());
         const stream = new MediaStream(tracks);
 
         const mimeType = pickMimeType();
-        const recorder = mimeType
-          ? new MediaRecorder(stream, { mimeType })
-          : new MediaRecorder(stream);
-
+        const recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
         const chunks = [];
-        recorder.ondataavailable = (e) => {
-          if (e.data && e.data.size > 0) chunks.push(e.data);
-        };
+        recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
 
         await new Promise((resolve, reject) => {
-          let stopped = false;
+          let done = false;
           const finish = () => {
-            if (stopped) return;
-            stopped = true;
+            if (done) return;
+            done = true;
             audio.stop();
-            if (!chunks.length) {
-              reject(new Error("لم يتم التقاط بيانات فيديو من المتصفح."));
-              return;
-            }
+            if (!chunks.length) { reject(new Error("لم يتم التقاط بيانات فيديو.")); return; }
             const blob = new Blob(chunks, { type: mimeType || "video/webm" });
             downloadLink.href = URL.createObjectURL(blob);
             downloadLink.style.display = "block";
-            statusText.textContent = "✅ اكتمل الإنتاج السينمائي! يمكنك تحميل الفيديو الآن.";
+            statusText.textContent = "✅ تم الإنتاج! جرّب الفيديو وحمّله.";
             resolve();
           };
-
-          recorder.onerror = () => reject(new Error("تعذر تسجيل الفيديو في المتصفح."));
+          recorder.onerror = () => reject(new Error("تعذر تسجيل الفيديو."));
           recorder.onstop = finish;
 
           recorder.start(250);
           const start = performance.now();
-
-          const safetyTimer = setTimeout(() => {
-            if (recorder.state !== "inactive") recorder.stop();
-          }, totalMs + 2500);
+          const safety = setTimeout(() => { if (recorder.state !== "inactive") recorder.stop(); }, totalMs + 2500);
 
           function tick(now) {
             const elapsed = now - start;
             if (elapsed >= totalMs) {
-              clearTimeout(safetyTimer);
+              clearTimeout(safety);
               renderScene(sceneCount - 1, 1);
               if (recorder.state !== "inactive") recorder.stop();
               return;
@@ -582,7 +722,7 @@
         });
       } catch (err) {
         audio.stop();
-        statusText.textContent = `⚠️ تعذر إتمام الإنتاج: ${err.message || "حاول بمتصفح Chrome محدّث أو بدون صوت تلقائي."}`;
+        statusText.textContent = `⚠️ تعذر الإنتاج: ${err.message}`;
       } finally {
         renderBtn.disabled = false;
       }
