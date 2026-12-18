@@ -1,219 +1,4 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>استوديو إعلانات المنتجات — مونتاج ذكي</title>
-  <style>
-    :root {
-      --bg: #070b14;
-      --card: #101829;
-      --card-2: #18233a;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #2563eb;
-      --success: #34d399;
-      --border: rgba(255, 255, 255, 0.1);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: radial-gradient(circle at top right, #16294d 0%, var(--bg) 58%);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.6;
-      padding-bottom: 48px;
-    }
-
-    .container { max-width: 1120px; margin: 0 auto; padding: 20px; }
-
-    header { text-align: center; padding: 14px 0 26px; }
-    header h1 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); font-weight: 900; }
-    header h1 span { color: var(--accent); }
-    header p { color: var(--muted); margin-top: 6px; font-size: 0.96rem; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-    }
-
-    .panel h2 { font-size: 1.15rem; color: var(--accent); margin-bottom: 14px; }
-
-    .form-group { margin-bottom: 14px; }
-    label { display: block; font-size: 0.88rem; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
-
-    input[type="text"], input[type="file"], select {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      font-size: 0.93rem;
-      outline: none;
-    }
-
-    input:focus, select:focus { border-color: var(--accent); }
-
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-
-    .analysis-box {
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 0.88rem;
-      color: #e2e8f0;
-      margin-bottom: 14px;
-    }
-
-    .thumbs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-    .thumbs img { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); }
-
-    .btn {
-      width: 100%;
-      padding: 13px;
-      border-radius: 12px;
-      border: none;
-      font-weight: 800;
-      font-size: 0.98rem;
-      cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.2s ease;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #04101f;
-    }
-
-    .btn-success {
-      background: var(--success);
-      color: #052016;
-      margin-top: 12px;
-      display: none;
-      text-decoration: none;
-      text-align: center;
-    }
-
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-
-    .preview-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-    canvas {
-      max-width: 100%;
-      max-height: 540px;
-      border-radius: 18px;
-      border: 1px solid var(--border);
-      background: #050811;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
-    }
-
-    .status { font-size: 0.9rem; color: var(--muted); text-align: center; }
-
-    @media (max-width: 860px) {
-      .grid, .row-2 { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <h1>استوديو إعلانات المنتجات <span>Pro</span></h1>
-      <p>إخراج سينمائي تلقائي (12 ثانية فأكثر)، قصة عربية متناسقة مع كل مشهد، وموسيقى + مؤثرات انتقال</p>
-    </header>
-
-    <div class="grid">
-      <div class="panel">
-        <h2>1. إعداد القصة والمشاهد</h2>
-
-        <div class="form-group">
-          <label for="imageInput">صور المنتج (صورة واحدة كافية وسيولّد لها مشاهد متعددة)</label>
-          <input type="file" id="imageInput" accept="image/*" multiple />
-          <div id="thumbs" class="thumbs"></div>
-        </div>
-
-        <div id="analysisBox" class="analysis-box">
-          بانتظار رفع صورة لتحليل الألوان والإضاءة واقتراح نبرة الإعلان...
-        </div>
-
-        <div class="row-2">
-          <div class="form-group">
-            <label for="productName">اسم المنتج</label>
-            <input type="text" id="productName" value="سوار ذكي رياضي" />
-          </div>
-          <div class="form-group">
-            <label for="categorySelect">تصنيف المنتج</label>
-            <select id="categorySelect">
-              <option value="tech">إلكترونيات وأجهزة ذكية</option>
-              <option value="luxury">عطور وساعات وإكسسوارات</option>
-              <option value="fashion">أزياء وأحذية</option>
-              <option value="care">صحة وعناية</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="row-2">
-          <div class="form-group">
-            <label for="productPrice">السعر</label>
-            <input type="text" id="productPrice" value="4,900 د.ج" />
-          </div>
-          <div class="form-group">
-            <label for="durationSelect">مدة الفيديو</label>
-            <select id="durationSelect">
-              <option value="12">12 ثانية (4 مشاهد × 3ث)</option>
-              <option value="15">15 ثانية (5 مشاهد × 3ث)</option>
-              <option value="18">18 ثانية (6 مشاهد × 3ث)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="row-2">
-          <div class="form-group">
-            <label for="musicMood">نوع الموسيقى</label>
-            <select id="musicMood">
-              <option value="hype">حماسي تجاري (إيقاع + انتقالات)</option>
-              <option value="luxury">فاخر هادئ (أوتار ناعمة)</option>
-              <option value="clean">عصري نظيف (نبض خفيف)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="aspectSelect">المقاس</label>
-            <select id="aspectSelect">
-              <option value="portrait">عمودي 9:16 (Reels / TikTok)</option>
-              <option value="square">مربع 1:1 (منشور متجر)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="customAudio">موسيقى خلفية من جهازك (اختياري — يتفوق على الموسيقى التلقائية)</label>
-          <input type="file" id="customAudio" accept="audio/*" />
-        </div>
-
-        <button id="renderBtn" class="btn btn-primary">🎬 إنتاج الفيديو السينمائي</button>
-        <a id="downloadLink" class="btn btn-success" download="product-story.webm">⬇️ تحميل الفيديو النهائي</a>
-      </div>
-
-      <div class="panel preview-wrap">
-        <h2 style="align-self: flex-start;">2. المعاينة السينمائية</h2>
-        <canvas id="stageCanvas" width="720" height="1280"></canvas>
-        <div id="statusText" class="status">ارفع صورة منتجك لبدء التحليل والمعاينة.</div>
-      </div>
-    </div>
-  </div>
-
-  <script>
+<script>
     const imageInput = document.getElementById("imageInput");
     const customAudioInput = document.getElementById("customAudio");
     const thumbsEl = document.getElementById("thumbs");
@@ -306,6 +91,7 @@
       for (const file of files) {
         const url = URL.createObjectURL(file);
         const img = new Image();
+        img.crossOrigin = "anonymous";
         img.src = url;
         await new Promise((r) => { img.onload = r; });
         images.push(img);
@@ -355,7 +141,6 @@
       const lines = STORY_SCRIPTS[categorySelect.value] || STORY_SCRIPTS.tech;
       const storyLine = lines[sceneIndex % lines.length];
 
-      // خلفية متدرجة مستوحاة من لون المنتج
       const bgGrad = ctx.createLinearGradient(0, 0, cw, ch);
       bgGrad.addColorStop(0, "#080d1a");
       bgGrad.addColorStop(0.55, "#111a2e");
@@ -363,7 +148,6 @@
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, cw, ch);
 
-      // هالة إضاءة خلفية ناعمة
       const glow = ctx.createRadialGradient(cw * 0.5, ch * 0.42, 40, cw * 0.5, ch * 0.42, cw * 0.65);
       glow.addColorStop(0, "rgba(56,189,248,0.22)");
       glow.addColorStop(1, "rgba(0,0,0,0)");
@@ -380,7 +164,6 @@
         drawCover(img, zoom, panX, panY, cam.tilt * ease, fadeIn);
       }
 
-      // شريط علوي للقطة والهوية
       ctx.direction = "rtl";
       ctx.textAlign = "right";
       ctx.fillStyle = "rgba(7,11,20,0.68)";
@@ -389,7 +172,6 @@
       ctx.font = "700 24px system-ui, Segoe UI, Tahoma, sans-serif";
       ctx.fillText(`مشهد ${sceneIndex + 1} • ${cam.name}`, cw - 46, 63);
 
-      // طبقة قراءة سفلية للنصوص العربية المنسجمة
       const botGrad = ctx.createLinearGradient(0, ch * 0.58, 0, ch);
       botGrad.addColorStop(0, "rgba(5,8,17,0)");
       botGrad.addColorStop(1, "rgba(5,8,17,0.95)");
@@ -415,64 +197,89 @@
       }
     }
 
+    function pickMimeType() {
+      const candidates = [
+        "video/webm;codecs=vp9,opus",
+        "video/webm;codecs=vp8,opus",
+        "video/webm"
+      ];
+      for (const t of candidates) {
+        if (typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported(t)) {
+          return t;
+        }
+      }
+      return "";
+    }
+
     async function buildAudioTrack(durationSec, sceneCount) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return { stream: null, stop: () => {} };
+
       const actx = new AudioCtx();
+      if (actx.state === "suspended") {
+        await actx.resume().catch(() => {});
+      }
       const dest = actx.createMediaStreamDestination();
 
-      if (customAudioFile) {
-        const buffer = await customAudioFile.arrayBuffer();
-        const decoded = await actx.decodeAudioData(buffer);
-        const src = actx.createBufferSource();
-        src.buffer = decoded;
-        src.loop = true;
-        src.connect(dest);
-        src.start(0);
-        return { stream: dest.stream, stop: () => { try { src.stop(); } catch {} actx.close().catch(() => {}); } };
-      }
+      try {
+        if (customAudioFile) {
+          const buffer = await customAudioFile.arrayBuffer();
+          const decoded = await actx.decodeAudioData(buffer);
+          const src = actx.createBufferSource();
+          src.buffer = decoded;
+          src.loop = true;
+          src.connect(dest);
+          src.start(0);
+          return {
+            stream: dest.stream,
+            stop: () => { try { src.stop(); } catch {} actx.close().catch(() => {}); }
+          };
+        }
 
-      const now = actx.currentTime;
-      const mood = musicMood.value;
-      const chords = mood === "luxury"
-        ? [[220, 277.18, 329.63], [196, 246.94, 293.66], [174.61, 220, 261.63]]
-        : mood === "clean"
-          ? [[261.63, 329.63, 392], [220, 261.63, 329.63], [293.66, 369.99, 440]]
-          : [[146.83, 220, 293.66], [174.61, 261.63, 349.23], [196, 293.66, 392]];
+        const now = actx.currentTime + 0.05;
+        const mood = musicMood.value;
+        const chords = mood === "luxury"
+          ? [[220, 277.18, 329.63], [196, 246.94, 293.66], [174.61, 220, 261.63]]
+          : mood === "clean"
+            ? [[261.63, 329.63, 392], [220, 261.63, 329.63], [293.66, 369.99, 440]]
+            : [[146.83, 220, 293.66], [174.61, 261.63, 349.23], [196, 293.66, 392]];
 
-      // وسادة موسيقية متناسقة
-      for (let t = 0; t < durationSec; t += 3) {
-        const chord = chords[Math.floor(t / 3) % chords.length];
-        chord.forEach((freq) => {
+        for (let t = 0; t < durationSec; t += 3) {
+          const chord = chords[Math.floor(t / 3) % chords.length];
+          const segDur = Math.min(3, durationSec - t);
+          chord.forEach((freq) => {
+            const osc = actx.createOscillator();
+            const gain = actx.createGain();
+            osc.type = mood === "luxury" ? "sine" : "triangle";
+            osc.frequency.setValueAtTime(freq, now + t);
+            gain.gain.setValueAtTime(0.001, now + t);
+            gain.gain.linearRampToValueAtTime(0.035, now + t + Math.min(0.3, segDur * 0.25));
+            gain.gain.linearRampToValueAtTime(0.0008, now + t + segDur);
+            osc.connect(gain);
+            gain.connect(dest);
+            osc.start(now + t);
+            osc.stop(now + t + segDur + 0.02);
+          });
+        }
+
+        const sceneDur = durationSec / sceneCount;
+        for (let i = 1; i < sceneCount; i++) {
+          const t = Math.max(0.05, i * sceneDur - 0.12);
           const osc = actx.createOscillator();
           const gain = actx.createGain();
-          osc.type = mood === "luxury" ? "sine" : "triangle";
-          osc.frequency.setValueAtTime(freq, now + t);
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(160, now + t);
+          osc.frequency.exponentialRampToValueAtTime(520, now + t + 0.22);
           gain.gain.setValueAtTime(0.001, now + t);
-          gain.gain.exponentialRampToValueAtTime(0.04, now + t + 0.35);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + t + 2.95);
+          gain.gain.linearRampToValueAtTime(0.07, now + t + 0.1);
+          gain.gain.linearRampToValueAtTime(0.0008, now + t + 0.26);
           osc.connect(gain);
           gain.connect(dest);
           osc.start(now + t);
-          osc.stop(now + t + 3);
-        });
-      }
-
-      // مؤثر انتقال (Whoosh) عند بداية كل مشهد
-      const sceneDur = durationSec / sceneCount;
-      for (let i = 1; i < sceneCount; i++) {
-        const t = i * sceneDur;
-        const osc = actx.createOscillator();
-        const gain = actx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(160, now + t - 0.12);
-        osc.frequency.exponentialRampToValueAtTime(520, now + t + 0.14);
-        gain.gain.setValueAtTime(0.001, now + t - 0.12);
-        gain.gain.exponentialRampToValueAtTime(0.09, now + t);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + t + 0.18);
-        osc.connect(gain);
-        gain.connect(dest);
-        osc.start(now + t - 0.12);
-        osc.stop(now + t + 0.2);
+          osc.stop(now + t + 0.28);
+        }
+      } catch {
+        // متابعة التسجيل بالصورة فقط إذا تعذر توليد الصوت
       }
 
       return { stream: dest.stream, stop: () => actx.close().catch(() => {}) };
@@ -488,49 +295,83 @@
       downloadLink.style.display = "none";
 
       const totalSec = parseInt(durationSelect.value, 10);
-      const sceneCount = totalSec / 3;
-      const sceneMs = 3000;
+      const sceneCount = Math.max(1, Math.round(totalSec / 3));
+      const sceneMs = (totalSec * 1000) / sceneCount;
       const totalMs = totalSec * 1000;
 
       statusText.textContent = `⏳ جاري إنتاج فيديو ${totalSec} ثانية (${sceneCount} مشاهد)...`;
 
-      const audio = await buildAudioTrack(totalSec, sceneCount);
-      const stream = new MediaStream([
-        ...canvas.captureStream(30).getVideoTracks(),
-        ...audio.stream.getAudioTracks()
-      ]);
+      let audio = { stream: null, stop: () => {} };
+      try {
+        renderScene(0, 0.01);
+        audio = await buildAudioTrack(totalSec, sceneCount);
 
-      const recorder = new MediaRecorder(stream, { mimeType: "video/webm" });
-      const chunks = [];
-      recorder.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
-      recorder.onstop = () => {
-        audio.stop();
-        const blob = new Blob(chunks, { type: "video/webm" });
-        downloadLink.href = URL.createObjectURL(blob);
-        downloadLink.style.display = "block";
-        statusText.textContent = "✅ اكتمل الإنتاج السينمائي! يمكنك تحميل الفيديو الآن.";
-        renderBtn.disabled = false;
-      };
-
-      recorder.start();
-      const start = performance.now();
-
-      function tick(now) {
-        const elapsed = now - start;
-        if (elapsed >= totalMs) {
-          renderScene(sceneCount - 1, 1);
-          recorder.stop();
-          return;
+        const videoStream = canvas.captureStream(30);
+        const tracks = [...videoStream.getVideoTracks()];
+        if (audio.stream && audio.stream.getAudioTracks().length) {
+          tracks.push(...audio.stream.getAudioTracks());
         }
-        const idx = Math.floor(elapsed / sceneMs);
-        const prog = (elapsed % sceneMs) / sceneMs;
-        renderScene(idx, prog);
-        requestAnimationFrame(tick);
+        const stream = new MediaStream(tracks);
+
+        const mimeType = pickMimeType();
+        const recorder = mimeType
+          ? new MediaRecorder(stream, { mimeType })
+          : new MediaRecorder(stream);
+
+        const chunks = [];
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) chunks.push(e.data);
+        };
+
+        await new Promise((resolve, reject) => {
+          let stopped = false;
+          const finish = () => {
+            if (stopped) return;
+            stopped = true;
+            audio.stop();
+            if (!chunks.length) {
+              reject(new Error("لم يتم التقاط بيانات فيديو من المتصفح."));
+              return;
+            }
+            const blob = new Blob(chunks, { type: mimeType || "video/webm" });
+            downloadLink.href = URL.createObjectURL(blob);
+            downloadLink.style.display = "block";
+            statusText.textContent = "✅ اكتمل الإنتاج السينمائي! يمكنك تحميل الفيديو الآن.";
+            resolve();
+          };
+
+          recorder.onerror = () => reject(new Error("تعذر تسجيل الفيديو في المتصفح."));
+          recorder.onstop = finish;
+
+          recorder.start(250);
+          const start = performance.now();
+
+          const safetyTimer = setTimeout(() => {
+            if (recorder.state !== "inactive") recorder.stop();
+          }, totalMs + 2500);
+
+          function tick(now) {
+            const elapsed = now - start;
+            if (elapsed >= totalMs) {
+              clearTimeout(safetyTimer);
+              renderScene(sceneCount - 1, 1);
+              if (recorder.state !== "inactive") recorder.stop();
+              return;
+            }
+            const idx = Math.floor(elapsed / sceneMs);
+            const prog = (elapsed % sceneMs) / sceneMs;
+            renderScene(idx, prog);
+            requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+      } catch (err) {
+        audio.stop();
+        statusText.textContent = `⚠️ تعذر إتمام الإنتاج: ${err.message || "حاول بمتصفح Chrome محدّث أو بدون صوت تلقائي."}`;
+      } finally {
+        renderBtn.disabled = false;
       }
-      requestAnimationFrame(tick);
     });
 
     setAspect();
   </script>
-</body>
-</html>
