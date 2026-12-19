@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Product Video Maker — AI Scripts</title>
+  <title>Product Video Maker — AI Scripts & Video</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -28,7 +28,7 @@
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 28px 18px 60px;
     }
@@ -44,10 +44,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    h1 {
-      margin: 0;
-      font-size: 1.5rem;
-    }
+    h1 { margin: 0; font-size: 1.5rem; }
 
     .subtitle {
       margin: 4px 0 0;
@@ -78,9 +75,7 @@
       color: var(--accent);
     }
 
-    .field {
-      margin-bottom: 14px;
-    }
+    .field { margin-bottom: 14px; }
 
     label {
       display: block;
@@ -100,9 +95,7 @@
       outline: none;
     }
 
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
-    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
 
     textarea {
       min-height: 86px;
@@ -226,14 +219,41 @@
       min-height: 62px;
       margin-top: 6px;
     }
+
+    .video-box {
+      margin-top: 14px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .video-box video {
+      width: 100%;
+      max-height: 440px;
+      border-radius: 10px;
+      background: #060911;
+      display: none;
+    }
+
+    .download-link {
+      display: none;
+      align-items: center;
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 8px 12px;
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div>
-        <h1>صانع سيناريو فيديو المنتج بالذكاء الاصطناعي</h1>
-        <p class="subtitle">تحليل صورة المنتج وتوليد مشاهد إعلانية عربية عبر Cloudflare Worker + Gemini</p>
+        <h1>صانع فيديو المنتج بالذكاء الاصطناعي</h1>
+        <p class="subtitle">تحليل صورة المنتج + توليد مشاهد عربية + دمج فيديو متحرك (.webm)</p>
       </div>
     </header>
 
@@ -243,7 +263,7 @@
 
         <div class="field">
           <label for="productName">اسم المنتج</label>
-          <input id="productName" type="text" placeholder="مثال: سماعة لاسلكية بعزل ضوضاء" />
+          <input id="productName" type="text" placeholder="مثال: سوار ذكي" />
         </div>
 
         <div class="row-2">
@@ -309,6 +329,15 @@
         </div>
 
         <div id="scenesContainer" class="scenes"></div>
+
+        <div class="video-box">
+          <div class="actions" style="margin-top:0; margin-bottom:10px;">
+            <button id="renderVideoBtn" class="btn-ai" type="button">إنشاء وتصدير فيديو (WebM)</button>
+            <a id="downloadVideoLink" class="download-link" download="product-video.webm">تحميل الفيديو</a>
+          </div>
+          <canvas id="videoCanvas" width="1080" height="1920" style="display:none;"></canvas>
+          <video id="videoPreview" controls playsinline></video>
+        </div>
       </section>
     </main>
   </div>
@@ -330,17 +359,26 @@
       copyBtn: document.getElementById("copyBtn"),
       status: document.getElementById("status"),
       summaryBox: document.getElementById("summaryBox"),
-      scenesContainer: document.getElementById("scenesContainer")
+      scenesContainer: document.getElementById("scenesContainer"),
+      renderVideoBtn: document.getElementById("renderVideoBtn"),
+      downloadVideoLink: document.getElementById("downloadVideoLink"),
+      videoCanvas: document.getElementById("videoCanvas"),
+      videoPreview: document.getElementById("videoPreview")
     };
 
-    let imageState = {
-      base64: "",
-      mimeType: "image/jpeg"
-    };
+    let imageState = { base64: "", mimeType: "image/jpeg" };
 
     function setStatus(message, type = "") {
       els.status.textContent = message;
       els.status.className = `status ${type}`.trim();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
     }
 
     els.imageInput.addEventListener("change", () => {
@@ -389,14 +427,6 @@
         `;
         els.scenesContainer.appendChild(wrapper);
       });
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
     }
 
     function generateLocalFallback() {
@@ -482,6 +512,183 @@
         setStatus("تعذّر النسخ التلقائي؛ انسخ النصوص يدوياً.", "error");
       }
     });
+
+    function wrapArabicLines(ctx, text, maxWidth) {
+      const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+      const lines = [];
+      let current = "";
+      for (const word of words) {
+        const candidate = current ? `${current} ${word}` : word;
+        if (ctx.measureText(candidate).width <= maxWidth || !current) {
+          current = candidate;
+        } else {
+          lines.push(current);
+          current = word;
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+    }
+
+    async function renderProductVideo() {
+      const textareas = [...els.scenesContainer.querySelectorAll("textarea")];
+      if (!textareas.length) {
+        setStatus("ولّد المشاهد أولاً قبل إنشاء الفيديو.", "error");
+        return;
+      }
+
+      const mimeCandidates = ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"];
+      const supportedMime = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m));
+      if (!supportedMime) {
+        setStatus("متصفحك لا يدعم تسجيل الفيديو WebM عبر MediaRecorder.", "error");
+        return;
+      }
+
+      const img = new Image();
+      const hasImage = Boolean(els.previewImg.src && els.previewImg.style.display !== "none");
+      if (hasImage) {
+        await new Promise((resolve) => {
+          img.onload = resolve;
+          img.onerror = resolve;
+          img.src = els.previewImg.src;
+        });
+      }
+
+      const canvas = els.videoCanvas;
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+
+      const scenes = textareas.map((ta, i) => {
+        const badgeEl = els.scenesContainer.querySelectorAll(".badge")[i];
+        return {
+          badge: badgeEl ? badgeEl.textContent.trim() : `مشهد ${i + 1}`,
+          line: ta.value.trim()
+        };
+      });
+
+      const stream = canvas.captureStream(30);
+      const chunks = [];
+      const recorder = new MediaRecorder(stream, { mimeType: supportedMime });
+
+      recorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) chunks.push(e.data);
+      };
+
+      els.renderVideoBtn.disabled = true;
+      els.downloadVideoLink.style.display = "none";
+      setStatus("جاري رسم المشاهد وتجميع الفيديو...", "ok");
+
+      const recorderDone = new Promise((resolve) => { recorder.onstop = resolve; });
+      recorder.start();
+
+      const secondsPerScene = 3.0;
+      const fps = 30;
+      const productName = els.productName.value.trim() || "منتج مميز";
+      const priceText = els.price.value.trim();
+
+      for (let s = 0; s < scenes.length; s++) {
+        const scene = scenes[s];
+        const totalFrames = Math.round(secondsPerScene * fps);
+
+        for (let f = 0; f < totalFrames; f++) {
+          const p = f / totalFrames;
+
+          const grad = ctx.createLinearGradient(0, 0, 0, H);
+          grad.addColorStop(0, "#0b1220");
+          grad.addColorStop(1, "#16243d");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, W, H);
+
+          if (hasImage && img.naturalWidth > 0) {
+            ctx.save();
+            const mode = s % 3;
+            const scale = mode === 0 ? 1.05 + p * 0.16 : mode === 1 ? 1.2 - p * 0.12 : 1.12;
+            const panX = mode === 1 ? (p - 0.5) * 140 : mode === 2 ? Math.sin(p * Math.PI) * 70 : 0;
+            const panY = mode === 2 ? (0.5 - p) * 90 : 0;
+
+            const imgAspect = img.naturalWidth / img.naturalHeight;
+            const boxW = W * 0.86;
+            const boxH = H * 0.52;
+            let drawW = boxW;
+            let drawH = drawW / imgAspect;
+            if (drawH > boxH) {
+              drawH = boxH;
+              drawW = drawH * imgAspect;
+            }
+
+            drawRoundedRect(ctx, W * 0.07, H * 0.16, W * 0.86, boxH, 36);
+            ctx.clip();
+
+            ctx.translate(W / 2 + panX, H * 0.42 + panY);
+            ctx.scale(scale, scale);
+            ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+            ctx.restore();
+
+            ctx.strokeStyle = "rgba(56, 189, 248, 0.45)";
+            ctx.lineWidth = 4;
+            drawRoundedRect(ctx, W * 0.07, H * 0.16, W * 0.86, boxH, 36);
+            ctx.stroke();
+          }
+
+          ctx.direction = "rtl";
+          ctx.textAlign = "right";
+          ctx.fillStyle = "#e6edf7";
+          ctx.font = "700 44px Tahoma, Arial, sans-serif";
+          ctx.fillText(productName, W - 76, 130);
+
+          ctx.fillStyle = "#38bdf8";
+          drawRoundedRect(ctx, W - 490, H * 0.71, 414, 62, 31);
+          ctx.fill();
+          ctx.fillStyle = "#06131d";
+          ctx.font = "700 30px Tahoma, Arial, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(scene.badge, W - 283, H * 0.71 + 42);
+
+          ctx.fillStyle = "rgba(10, 16, 28, 0.88)";
+          drawRoundedRect(ctx, 70, H * 0.76, W - 140, 290, 32);
+          ctx.fill();
+
+          ctx.direction = "rtl";
+          ctx.textAlign = "right";
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = "600 46px Tahoma, Arial, sans-serif";
+          const lines = wrapArabicLines(ctx, scene.line, W - 220).slice(0, 4);
+          lines.forEach((line, idx) => {
+            ctx.fillText(line, W - 110, H * 0.76 + 72 + idx * 58);
+          });
+
+          if (priceText) {
+            ctx.fillStyle = "#22c55e";
+            ctx.font = "700 38px Tahoma, Arial, sans-serif";
+            ctx.fillText(`السعر: ${priceText}`, W - 110, H - 105);
+          }
+
+          await new Promise((r) => setTimeout(r, 1000 / fps));
+        }
+      }
+
+      recorder.stop();
+      await recorderDone;
+
+      const blob = new Blob(chunks, { type: supportedMime });
+      const url = URL.createObjectURL(blob);
+
+      els.videoPreview.src = url;
+      els.videoPreview.style.display = "block";
+      els.downloadVideoLink.href = url;
+      els.downloadVideoLink.style.display = "inline-flex";
+
+      els.renderVideoBtn.disabled = false;
+      setStatus("تم إنشاء الفيديو بنجاح؛ يمكنك تشغيله أو تحميله.", "ok");
+    }
+
+    els.renderVideoBtn.addEventListener("click", renderProductVideo);
 
     generateLocalFallback();
   </script>
