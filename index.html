@@ -3,17 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Product Video Maker — AI Scripts & Video</title>
+  <title>Luxury Product Video Studio — AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0f17;
-      --panel: #121826;
-      --panel-2: #182134;
-      --text: #e6edf7;
-      --muted: #94a3b8;
-      --border: #263248;
+      --bg: #07090e;
+      --panel: #0f141f;
+      --panel-2: #151c2b;
+      --text: #f3f6fb;
+      --muted: #93a1b8;
+      --border: #232f46;
+      --gold: #d4af37;
       --accent: #38bdf8;
-      --accent-2: #22c55e;
+      --ok: #22c55e;
       --danger: #f87171;
     }
 
@@ -21,68 +25,55 @@
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #121b2e 0%, var(--bg) 55%);
       color: var(--text);
       line-height: 1.6;
     }
 
     .container {
-      max-width: 1140px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 28px 18px 60px;
+      padding: 26px 18px 60px;
     }
 
     header {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
       margin-bottom: 24px;
       padding-bottom: 16px;
       border-bottom: 1px solid var(--border);
     }
 
-    h1 { margin: 0; font-size: 1.5rem; }
-
-    .subtitle {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
+    h1 { margin: 0; font-size: 1.55rem; letter-spacing: -0.2px; }
+    .subtitle { margin: 4px 0 0; color: var(--muted); font-size: 0.95rem; }
 
     .grid {
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
+      grid-template-columns: 1fr 1.25fr;
       gap: 20px;
     }
 
-    @media (max-width: 900px) {
-      .grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
 
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 18px;
     }
 
     .card h2 {
       margin: 0 0 14px;
       font-size: 1.1rem;
-      color: var(--accent);
+      color: var(--gold);
     }
 
     .field { margin-bottom: 14px; }
-
-    label {
-      display: block;
-      font-size: 0.9rem;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
+    label { display: block; font-size: 0.9rem; margin-bottom: 6px; }
 
     input, select, textarea {
       width: 100%;
@@ -91,25 +82,18 @@
       border: 1px solid var(--border);
       background: var(--panel-2);
       color: var(--text);
+      font-family: inherit;
       font-size: 0.95rem;
       outline: none;
     }
 
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+    textarea { min-height: 76px; resize: vertical; }
 
-    textarea {
-      min-height: 86px;
-      resize: vertical;
-    }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
     .preview-box {
-      margin-top: 10px;
+      margin-top: 8px;
       border: 1px dashed var(--border);
       border-radius: 12px;
       padding: 10px;
@@ -123,7 +107,7 @@
 
     .preview-box img {
       max-width: 100%;
-      max-height: 240px;
+      max-height: 220px;
       border-radius: 8px;
       display: none;
     }
@@ -132,38 +116,24 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
     button {
       border: none;
       border-radius: 10px;
       padding: 11px 16px;
+      font-family: inherit;
       font-size: 0.95rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      transition: opacity 0.15s ease, transform 0.1s ease;
     }
 
-    button:active { transform: scale(0.99); }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    .btn-ai {
-      background: var(--accent);
-      color: #06131d;
-      flex: 1;
-    }
-
-    .btn-local {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-copy {
-      background: var(--accent-2);
-      color: #06210f;
-    }
+    .btn-gold { background: linear-gradient(135deg, #f1d06b, #c59b27); color: #161103; flex: 1; }
+    .btn-ai { background: var(--accent); color: #05131d; flex: 1; }
+    .btn-dark { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
 
     .status {
       margin-top: 12px;
@@ -171,79 +141,79 @@
       color: var(--muted);
       min-height: 22px;
     }
-
+    .status.ok { color: var(--ok); }
     .status.error { color: var(--danger); }
-    .status.ok { color: var(--accent-2); }
 
-    .summary-box {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      font-size: 0.95rem;
-    }
-
-    .scenes {
-      display: grid;
-      gap: 12px;
-    }
+    .scenes { display: grid; gap: 12px; }
 
     .scene {
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 12px;
+      align-items: start;
     }
 
-    .scene-top {
+    .scene-thumb {
+      width: 96px;
+      height: 152px;
+      border-radius: 8px;
+      background: #0a0e17;
+      border: 1px solid var(--border);
+      overflow: hidden;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.72rem;
+      text-align: center;
+      padding: 4px;
     }
+
+    .scene-thumb img { width: 100%; height: 100%; object-fit: cover; }
 
     .badge {
       display: inline-block;
-      background: rgba(56, 189, 248, 0.16);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 999px;
-      padding: 2px 10px;
+      color: var(--gold);
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 700;
+      margin-bottom: 4px;
     }
 
-    .scene textarea {
-      min-height: 62px;
+    .prompt-input {
+      font-size: 0.8rem;
+      color: var(--muted);
+      min-height: 48px;
       margin-top: 6px;
     }
 
     .video-box {
-      margin-top: 14px;
+      margin-top: 16px;
       background: var(--panel-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 12px;
     }
 
     .video-box video {
       width: 100%;
-      max-height: 440px;
+      max-height: 480px;
       border-radius: 10px;
-      background: #060911;
+      background: #04060a;
       display: none;
     }
 
     .download-link {
       display: none;
       align-items: center;
-      color: var(--accent);
+      color: var(--gold);
       font-weight: 700;
       text-decoration: none;
-      padding: 8px 12px;
-      border: 1px solid var(--accent);
+      padding: 9px 14px;
+      border: 1px solid var(--gold);
       border-radius: 10px;
     }
   </style>
@@ -252,8 +222,8 @@
   <div class="container">
     <header>
       <div>
-        <h1>صانع فيديو المنتج بالذكاء الاصطناعي</h1>
-        <p class="subtitle">تحليل صورة المنتج + توليد مشاهد عربية + دمج فيديو متحرك (.webm)</p>
+        <h1>استوديو إعلانات المنتجات الفاخرة — AI</h1>
+        <p class="subtitle">صورة واحدة ← توليد مشاهد تصويرية جديدة ← فيديو سينمائي كامل مع انتقالات ناعمة</p>
       </div>
     </header>
 
@@ -263,23 +233,23 @@
 
         <div class="field">
           <label for="productName">اسم المنتج</label>
-          <input id="productName" type="text" placeholder="مثال: سوار ذكي" />
+          <input id="productName" type="text" placeholder="مثال: سوار ذكي فاخر" />
         </div>
 
         <div class="row-2">
           <div class="field">
-            <label for="category">التصنيف</label>
+            <label for="category">الأسلوب</label>
             <select id="category">
-              <option value="tech">تقنية (tech)</option>
-              <option value="luxury">فاخر (luxury)</option>
-              <option value="fashion">أزياء (fashion)</option>
-              <option value="care">عناية (care)</option>
+              <option value="luxury">فاخر (Luxury)</option>
+              <option value="tech">تقني سينمائي (Tech)</option>
+              <option value="fashion">أزياء (Fashion)</option>
+              <option value="care">عناية وعطور (Care)</option>
             </select>
           </div>
 
           <div class="field">
-            <label for="price">السعر (اختياري)</label>
-            <input id="price" type="text" placeholder="مثال: 4,500 د.ج أو $39" />
+            <label for="price">السعر (يظهر في الختام فقط)</label>
+            <input id="price" type="text" placeholder="مثال: 1200 د.ج" />
           </div>
         </div>
 
@@ -290,50 +260,46 @@
               <option value="3">3 مشاهد</option>
               <option value="4" selected>4 مشاهد</option>
               <option value="5">5 مشاهد</option>
-              <option value="6">6 مشاهد</option>
             </select>
           </div>
 
           <div class="field">
-            <label for="imageInput">صورة المنتج</label>
+            <label for="imageInput">صورة المنتج المرجعية</label>
             <input id="imageInput" type="file" accept="image/*" />
           </div>
         </div>
 
         <div class="field">
-          <label for="description">وصف مختصر أو أبرز ميزة</label>
-          <textarea id="description" placeholder="اكتب أهم نقاط القوة، الخامة، أو لمن يناسب المنتج..."></textarea>
+          <label for="description">وصف أو ميزة أساسية</label>
+          <textarea id="description" placeholder="مثال: شاشة AMOLED، قياس نبضات القلب، مقاوم للماء..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="audioInput">موسيقى خلفية (اختياري MP3/WAV)</label>
+          <input id="audioInput" type="file" accept="audio/*" />
         </div>
 
         <div class="preview-box">
-          <span id="previewPlaceholder" style="color: var(--muted); font-size: 0.9rem;">ستظهر معاينة الصورة هنا</span>
+          <span id="previewPlaceholder" style="color:var(--muted); font-size:0.9rem;">ارفع صورة المنتج المرجعية هنا</span>
           <img id="previewImg" alt="معاينة المنتج" />
         </div>
 
         <div class="actions">
-          <button id="aiBtn" class="btn-ai" type="button">تحليل بالذكاء الاصطناعي (Gemini)</button>
-          <button id="localBtn" class="btn-local" type="button">توليد محلي سريع</button>
+          <button id="aiScriptBtn" class="btn-ai" type="button">1) تحليل وكتابة المشاهد</button>
+          <button id="genImagesBtn" class="btn-gold" type="button">2) توليد صور جديدة لكل مشهد</button>
         </div>
 
         <div id="status" class="status"></div>
       </section>
 
       <section class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
-          <h2 style="margin:0;">المشاهد والسيناريو</h2>
-          <button id="copyBtn" class="btn-copy" type="button">نسخ السيناريو</button>
-        </div>
-
-        <div id="summaryBox" class="summary-box">
-          الملخص: ارفع صورة أو اكتب بيانات المنتج ثم اضغط «تحليل بالذكاء الاصطناعي».
-        </div>
-
+        <h2>المشاهد واللقطات المولّدة</h2>
         <div id="scenesContainer" class="scenes"></div>
 
         <div class="video-box">
           <div class="actions" style="margin-top:0; margin-bottom:10px;">
-            <button id="renderVideoBtn" class="btn-ai" type="button">إنشاء وتصدير فيديو (WebM)</button>
-            <a id="downloadVideoLink" class="download-link" download="product-video.webm">تحميل الفيديو</a>
+            <button id="renderVideoBtn" class="btn-gold" type="button">3) إخراج وتصدير الفيديو السينمائي (WebM)</button>
+            <a id="downloadVideoLink" class="download-link" download="luxury-product-ad.webm">تحميل الفيديو</a>
           </div>
           <canvas id="videoCanvas" width="1080" height="1920" style="display:none;"></canvas>
           <video id="videoPreview" controls playsinline></video>
@@ -351,54 +317,46 @@
       price: document.getElementById("price"),
       sceneCount: document.getElementById("sceneCount"),
       imageInput: document.getElementById("imageInput"),
+      audioInput: document.getElementById("audioInput"),
       description: document.getElementById("description"),
       previewImg: document.getElementById("previewImg"),
       previewPlaceholder: document.getElementById("previewPlaceholder"),
-      aiBtn: document.getElementById("aiBtn"),
-      localBtn: document.getElementById("localBtn"),
-      copyBtn: document.getElementById("copyBtn"),
-      status: document.getElementById("status"),
-      summaryBox: document.getElementById("summaryBox"),
-      scenesContainer: document.getElementById("scenesContainer"),
+      aiScriptBtn: document.getElementById("aiScriptBtn"),
+      genImagesBtn: document.getElementById("genImagesBtn"),
       renderVideoBtn: document.getElementById("renderVideoBtn"),
       downloadVideoLink: document.getElementById("downloadVideoLink"),
+      status: document.getElementById("status"),
+      scenesContainer: document.getElementById("scenesContainer"),
       videoCanvas: document.getElementById("videoCanvas"),
       videoPreview: document.getElementById("videoPreview")
     };
 
-    let imageState = { base64: "", mimeType: "image/jpeg" };
+    let imageState = { base64: "", mimeType: "image/jpeg", dataUrl: "" };
+    let scenesState = [];
 
-    function setStatus(message, type = "") {
-      els.status.textContent = message;
+    function setStatus(msg, type = "") {
+      els.status.textContent = msg;
       els.status.className = `status ${type}`.trim();
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
+    function escapeHtml(s) {
+      return String(s || "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
     }
 
     els.imageInput.addEventListener("change", () => {
       const file = els.imageInput.files?.[0];
-      if (!file) {
-        imageState = { base64: "", mimeType: "image/jpeg" };
-        els.previewImg.style.display = "none";
-        els.previewPlaceholder.style.display = "block";
-        return;
-      }
-
+      if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
         const result = String(reader.result || "");
-        const commaIndex = result.indexOf(",");
-        if (commaIndex !== -1) {
-          const meta = result.slice(0, commaIndex);
-          const mimeMatch = meta.match(/data:(.*?);base64/);
-          imageState.mimeType = mimeMatch ? mimeMatch[1] : (file.type || "image/jpeg");
-          imageState.base64 = result.slice(commaIndex + 1);
+        const idx = result.indexOf(",");
+        if (idx !== -1) {
+          const mimeMatch = result.slice(0, idx).match(/data:(.*?);base64/);
+          imageState = {
+            mimeType: mimeMatch ? mimeMatch[1] : (file.type || "image/jpeg"),
+            base64: result.slice(idx + 1),
+            dataUrl: result
+          };
         }
         els.previewImg.src = result;
         els.previewImg.style.display = "block";
@@ -407,109 +365,156 @@
       reader.readAsDataURL(file);
     });
 
-    function renderResult(data) {
-      if (data.category && els.category.querySelector(`option[value="${data.category}"]`)) {
-        els.category.value = data.category;
-      }
-
-      els.summaryBox.textContent = `الملخص: ${data.summary || "تم تجهيز السيناريو بنجاح."}`;
-      const scenes = Array.isArray(data.scenes) ? data.scenes : [];
+    function renderScenesUI() {
       els.scenesContainer.innerHTML = "";
-
-      scenes.forEach((scene, index) => {
-        const wrapper = document.createElement("div");
-        wrapper.className = "scene";
-        wrapper.innerHTML = `
-          <div class="scene-top">
-            <span class="badge">مشهد ${index + 1} — ${escapeHtml(scene.badge || "لقطة")}</span>
+      scenesState.forEach((sc, i) => {
+        const el = document.createElement("div");
+        el.className = "scene";
+        el.innerHTML = `
+          <div class="scene-thumb" id="thumb-${i}">
+            ${sc.generatedDataUrl ? `<img src="${sc.generatedDataUrl}" alt="scene ${i + 1}" />` : "بانتظار توليد الصورة"}
           </div>
-          <textarea data-scene-index="${index}">${escapeHtml(scene.line || "")}</textarea>
+          <div>
+            <div class="badge">مشهد ${i + 1} — ${escapeHtml(sc.badge)}</div>
+            <textarea data-line="${i}">${escapeHtml(sc.line)}</textarea>
+            <textarea class="prompt-input" data-prompt="${i}" placeholder="Image prompt...">${escapeHtml(sc.imagePrompt)}</textarea>
+          </div>
         `;
-        els.scenesContainer.appendChild(wrapper);
+        els.scenesContainer.appendChild(el);
+      });
+
+      els.scenesContainer.querySelectorAll("[data-line]").forEach((ta) => {
+        ta.addEventListener("input", (e) => {
+          scenesState[Number(e.target.dataset.line)].line = e.target.value;
+        });
+      });
+      els.scenesContainer.querySelectorAll("[data-prompt]").forEach((ta) => {
+        ta.addEventListener("input", (e) => {
+          scenesState[Number(e.target.dataset.prompt)].imagePrompt = e.target.value;
+        });
       });
     }
 
-    function generateLocalFallback() {
-      const name = els.productName.value.trim() || "هذا المنتج المميز";
-      const priceText = els.price.value.trim() ? ` بسعر ${els.price.value.trim()}` : "";
+    function seedDefaultScenes() {
+      const name = els.productName.value.trim() || "المنتج";
       const count = Number(els.sceneCount.value) || 4;
-      const templates = [
-        { badge: "خطّاف البداية", line: `توقف لحظة! هل جرّبت ${name} من قبل؟` },
-        { badge: "التفاصيل", line: `تصميم عملي وجودة واضحة تلاحظها من أول ثانية.` },
-        { badge: "الفرق الحقيقي", line: `${els.description.value.trim() || "يختصر عليك الوقت ويمنحك نتيجة احترافية يومياً."}` },
-        { badge: "العرض والطلب", line: `اطلب ${name} الآن${priceText} قبل نفاد الكمية.` },
-        { badge: "ضمان الثقة", line: `خيار مناسب للاستخدام اليومي أو كهدية أنيقة.` },
-        { badge: "الختام", line: `اضغط على الرابط واحجز نسختك اليوم.` }
+      const defaults = [
+        {
+          badge: "الافتتاحية",
+          line: `${name}.. حضور يفرض نفسه من أول نظرة`,
+          imagePrompt: "Dramatic low-key studio hero shot on black reflective marble, golden rim light, soft mist, 9:16 vertical luxury commercial."
+        },
+        {
+          badge: "التفاصيل",
+          line: "دقة تصنيع عالية وملمس فاخر في كل زاوية",
+          imagePrompt: "Extreme macro close-up highlighting material texture and metallic edges, shallow depth of field, warm studio spotlight, 9:16 vertical."
+        },
+        {
+          badge: "الأداء",
+          line: "تصميم عملي يرافق أسلوب حياتك اليومي بثقة",
+          imagePrompt: "Minimalist luxury lifestyle shot in modern dark architectural interior, natural directional light, bokeh background, 9:16 vertical."
+        },
+        {
+          badge: "الختام",
+          line: `امتلك ${name} الآن واستمتع بالفخامة الحقيقية`,
+          imagePrompt: "Elegant podium product showcase on dark stone pedestal, dramatic overhead beam light, premium advertisement mood, 9:16 vertical."
+        },
+        {
+          badge: "الإتقان",
+          line: "توازن مثالي بين الجمال والأداء العالي",
+          imagePrompt: "Dynamic angled floating product shot with subtle light streaks on obsidian background, ultra sharp commercial render, 9:16 vertical."
+        }
       ];
-
-      renderResult({
-        category: els.category.value,
-        summary: `سيناريو محلي سريع لمنتج ${name}.`,
-        scenes: templates.slice(0, count)
-      });
-      setStatus("تم التوليد محلياً بدون استهلاك حصة Gemini.", "ok");
+      scenesState = defaults.slice(0, count).map((s) => ({ ...s, generatedDataUrl: "" }));
+      renderScenesUI();
     }
 
-    els.localBtn.addEventListener("click", generateLocalFallback);
-
-    els.aiBtn.addEventListener("click", async () => {
-      const payload = {
-        productName: els.productName.value.trim(),
-        category: els.category.value,
-        description: els.description.value.trim(),
-        price: els.price.value.trim(),
-        sceneCount: Number(els.sceneCount.value) || 4,
-        imageBase64: imageState.base64,
-        mimeType: imageState.mimeType
-      };
-
-      if (!payload.productName && !payload.description && !payload.imageBase64) {
-        setStatus("أدخل اسم المنتج أو وصفاً أو ارفع صورة أولاً.", "error");
+    els.aiScriptBtn.addEventListener("click", async () => {
+      if (!els.productName.value.trim() && !imageState.base64) {
+        setStatus("أدخل اسم المنتج أو ارفع صورته أولاً.", "error");
         return;
       }
 
-      els.aiBtn.disabled = true;
-      setStatus("جاري تحليل المنتج وتوليد السيناريو عبر Gemini...");
+      els.aiScriptBtn.disabled = true;
+      setStatus("جاري تحليل المنتج وكتابة المشاهد وبرومبتات التصوير...");
 
       try {
         const res = await fetch(WORKER_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({
+            action: "script",
+            productName: els.productName.value.trim(),
+            category: els.category.value,
+            description: els.description.value.trim(),
+            price: els.price.value.trim(),
+            sceneCount: Number(els.sceneCount.value) || 4,
+            imageBase64: imageState.base64,
+            mimeType: imageState.mimeType
+          })
         });
 
         const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data?.error || `فشل الطلب (${res.status})`);
-        }
+        if (!res.ok) throw new Error(data?.error || `HTTP ${res.status}`);
 
-        renderResult(data);
-        setStatus("تم التحليل وتوليد المشاهد بنجاح.", "ok");
+        scenesState = (data.scenes || []).map((s) => ({
+          badge: s.badge || "مشهد",
+          line: s.line || "",
+          imagePrompt: s.imagePrompt || "",
+          generatedDataUrl: ""
+        }));
+        renderScenesUI();
+        setStatus("تم تجهيز السيناريو وبرومبتات التصوير. اضغط الآن (2) لتوليد صور جديدة.", "ok");
       } catch (err) {
-        setStatus(`تعذّر الاتصال بالذكاء الاصطناعي: ${err.message} — يمكنك استخدام التوليد المحلي.`, "error");
+        setStatus(`تعذّر توليد السيناريو: ${err.message}`, "error");
       } finally {
-        els.aiBtn.disabled = false;
+        els.aiScriptBtn.disabled = false;
       }
     });
 
-    els.copyBtn.addEventListener("click", async () => {
-      const textareas = [...els.scenesContainer.querySelectorAll("textarea")];
-      if (!textareas.length) {
-        setStatus("لا يوجد سيناريو لنسخه بعد.", "error");
+    els.genImagesBtn.addEventListener("click", async () => {
+      if (!scenesState.length) seedDefaultScenes();
+      if (!imageState.base64) {
+        setStatus("ارفع صورة المنتج المرجعية أولاً حتى يحافظ النموذج على شكل المنتج.", "error");
         return;
       }
 
-      const lines = [
-        els.summaryBox.textContent,
-        "",
-        ...textareas.map((ta, i) => `مشهد ${i + 1}: ${ta.value.trim()}`)
-      ].join("\n");
+      els.genImagesBtn.disabled = true;
+      let okCount = 0;
 
-      try {
-        await navigator.clipboard.writeText(lines);
-        setStatus("تم نسخ السيناريو إلى الحافظة.", "ok");
-      } catch {
-        setStatus("تعذّر النسخ التلقائي؛ انسخ النصوص يدوياً.", "error");
+      for (let i = 0; i < scenesState.length; i++) {
+        setStatus(`جاري رسم صورة جديدة للمشهد ${i + 1} من ${scenesState.length}...`);
+        const thumb = document.getElementById(`thumb-${i}`);
+        if (thumb) thumb.textContent = "جاري الرسم...";
+
+        try {
+          const res = await fetch(WORKER_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "generate_image",
+              imagePrompt: scenesState[i].imagePrompt,
+              imageBase64: imageState.base64,
+              mimeType: imageState.mimeType
+            })
+          });
+
+          const data = await res.json();
+          if (!res.ok) throw new Error(data?.error || `HTTP ${res.status}`);
+
+          const url = `data:${data.mimeType || "image/png"};base64,${data.imageBase64}`;
+          scenesState[i].generatedDataUrl = url;
+          if (thumb) thumb.innerHTML = `<img src="${url}" alt="scene ${i + 1}" />`;
+          okCount++;
+        } catch (err) {
+          if (thumb) thumb.textContent = "فشل الرسم";
+          setStatus(`خطأ في المشهد ${i + 1}: ${err.message}`, "error");
+        }
+      }
+
+      els.genImagesBtn.disabled = false;
+      if (okCount > 0) {
+        setStatus(`تم توليد ${okCount} صور سينمائية جديدة! اضغط (3) لإخراج الفيديو.`, "ok");
       }
     });
 
@@ -518,179 +523,189 @@
       const lines = [];
       let current = "";
       for (const word of words) {
-        const candidate = current ? `${current} ${word}` : word;
-        if (ctx.measureText(candidate).width <= maxWidth || !current) {
-          current = candidate;
-        } else {
-          lines.push(current);
-          current = word;
-        }
+        const test = current ? `${current} ${word}` : word;
+        if (ctx.measureText(test).width <= maxWidth || !current) current = test;
+        else { lines.push(current); current = word; }
       }
       if (current) lines.push(current);
       return lines;
     }
 
-    function drawRoundedRect(ctx, x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.roundRect(x, y, w, h, r);
+    async function loadImage(src) {
+      if (!src) return null;
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      return await new Promise((resolve) => {
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
     }
 
-    async function renderProductVideo() {
-      const textareas = [...els.scenesContainer.querySelectorAll("textarea")];
-      if (!textareas.length) {
-        setStatus("ولّد المشاهد أولاً قبل إنشاء الفيديو.", "error");
+    function drawCover(ctx, img, W, H, scale, panX, panY, alpha = 1) {
+      if (!img) return;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      const imgR = img.naturalWidth / img.naturalHeight;
+      const canR = W / H;
+      let dw, dh;
+      if (imgR > canR) { dh = H * scale; dw = dh * imgR; }
+      else { dw = W * scale; dh = dw / imgR; }
+      ctx.drawImage(img, (W - dw) / 2 + panX, (H - dh) / 2 + panY, dw, dh);
+      ctx.restore();
+    }
+
+    async function renderLuxuryVideo() {
+      if (!scenesState.length) {
+        setStatus("ولّد المشاهد أولاً.", "error");
         return;
       }
 
-      const mimeCandidates = ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"];
-      const supportedMime = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m));
-      if (!supportedMime) {
-        setStatus("متصفحك لا يدعم تسجيل الفيديو WebM عبر MediaRecorder.", "error");
+      const mime = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"]
+        .find((m) => MediaRecorder.isTypeSupported(m));
+      if (!mime) {
+        setStatus("متصفحك لا يدعم MediaRecorder WebM.", "error");
         return;
       }
 
-      const img = new Image();
-      const hasImage = Boolean(els.previewImg.src && els.previewImg.style.display !== "none");
-      if (hasImage) {
-        await new Promise((resolve) => {
-          img.onload = resolve;
-          img.onerror = resolve;
-          img.src = els.previewImg.src;
-        });
-      }
+      els.renderVideoBtn.disabled = true;
+      els.downloadVideoLink.style.display = "none";
+      setStatus("جاري تحميل الصور وتجهيز الإخراج السينمائي...");
+
+      const images = await Promise.all(
+        scenesState.map((sc) => loadImage(sc.generatedDataUrl || imageState.dataUrl))
+      );
 
       const canvas = els.videoCanvas;
       const ctx = canvas.getContext("2d");
       const W = canvas.width;
       const H = canvas.height;
-
-      const scenes = textareas.map((ta, i) => {
-        const badgeEl = els.scenesContainer.querySelectorAll(".badge")[i];
-        return {
-          badge: badgeEl ? badgeEl.textContent.trim() : `مشهد ${i + 1}`,
-          line: ta.value.trim()
-        };
-      });
-
-      const stream = canvas.captureStream(30);
-      const chunks = [];
-      const recorder = new MediaRecorder(stream, { mimeType: supportedMime });
-
-      recorder.ondataavailable = (e) => {
-        if (e.data && e.data.size > 0) chunks.push(e.data);
-      };
-
-      els.renderVideoBtn.disabled = true;
-      els.downloadVideoLink.style.display = "none";
-      setStatus("جاري رسم المشاهد وتجميع الفيديو...", "ok");
-
-      const recorderDone = new Promise((resolve) => { recorder.onstop = resolve; });
-      recorder.start();
-
-      const secondsPerScene = 3.0;
       const fps = 30;
-      const productName = els.productName.value.trim() || "منتج مميز";
+      const sceneDur = 3.2;
+      const fadeFrames = 14;
+      const productName = els.productName.value.trim();
       const priceText = els.price.value.trim();
 
-      for (let s = 0; s < scenes.length; s++) {
-        const scene = scenes[s];
-        const totalFrames = Math.round(secondsPerScene * fps);
+      const stream = canvas.captureStream(fps);
+      let audioEl = null;
 
-        for (let f = 0; f < totalFrames; f++) {
-          const p = f / totalFrames;
+      const audioFile = els.audioInput.files?.[0];
+      if (audioFile) {
+        const audioCtx = new AudioContext();
+        audioEl = new Audio(URL.createObjectURL(audioFile));
+        const src = audioCtx.createMediaElementSource(audioEl);
+        const dest = audioCtx.createMediaStreamDestination();
+        src.connect(dest);
+        dest.stream.getAudioTracks().forEach((t) => stream.addTrack(t));
+        await audioEl.play().catch(() => {});
+      }
 
-          const grad = ctx.createLinearGradient(0, 0, 0, H);
-          grad.addColorStop(0, "#0b1220");
-          grad.addColorStop(1, "#16243d");
-          ctx.fillStyle = grad;
+      const chunks = [];
+      const recorder = new MediaRecorder(stream, { mimeType: mime });
+      recorder.ondataavailable = (e) => { if (e.data?.size) chunks.push(e.data); };
+      const done = new Promise((r) => { recorder.onstop = r; });
+
+      recorder.start();
+
+      for (let s = 0; s < scenesState.length; s++) {
+        const sc = scenesState[s];
+        const img = images[s];
+        const prevImg = s > 0 ? images[s - 1] : null;
+        const total = Math.round(sceneDur * fps);
+
+        for (let f = 0; f < total; f++) {
+          const p = f / total;
+          const ease = 1 - Math.pow(1 - p, 3);
+          const scale = 1.02 + ease * 0.09;
+          const panX = (s % 2 === 0 ? 1 : -1) * (p - 0.5) * 48;
+          const panY = (p - 0.5) * -28;
+
+          ctx.fillStyle = "#05070c";
           ctx.fillRect(0, 0, W, H);
 
-          if (hasImage && img.naturalWidth > 0) {
-            ctx.save();
-            const mode = s % 3;
-            const scale = mode === 0 ? 1.05 + p * 0.16 : mode === 1 ? 1.2 - p * 0.12 : 1.12;
-            const panX = mode === 1 ? (p - 0.5) * 140 : mode === 2 ? Math.sin(p * Math.PI) * 70 : 0;
-            const panY = mode === 2 ? (0.5 - p) * 90 : 0;
-
-            const imgAspect = img.naturalWidth / img.naturalHeight;
-            const boxW = W * 0.86;
-            const boxH = H * 0.52;
-            let drawW = boxW;
-            let drawH = drawW / imgAspect;
-            if (drawH > boxH) {
-              drawH = boxH;
-              drawW = drawH * imgAspect;
-            }
-
-            drawRoundedRect(ctx, W * 0.07, H * 0.16, W * 0.86, boxH, 36);
-            ctx.clip();
-
-            ctx.translate(W / 2 + panX, H * 0.42 + panY);
-            ctx.scale(scale, scale);
-            ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
-            ctx.restore();
-
-            ctx.strokeStyle = "rgba(56, 189, 248, 0.45)";
-            ctx.lineWidth = 4;
-            drawRoundedRect(ctx, W * 0.07, H * 0.16, W * 0.86, boxH, 36);
-            ctx.stroke();
+          // Cross-dissolve بين المشهد السابق والحالي
+          if (f < fadeFrames && prevImg) {
+            const a = f / fadeFrames;
+            drawCover(ctx, prevImg, W, H, 1.11, 0, 0, 1 - a);
+            drawCover(ctx, img, W, H, scale, panX, panY, a);
+          } else {
+            drawCover(ctx, img, W, H, scale, panX, panY, 1);
           }
 
-          ctx.direction = "rtl";
-          ctx.textAlign = "right";
-          ctx.fillStyle = "#e6edf7";
-          ctx.font = "700 44px Tahoma, Arial, sans-serif";
-          ctx.fillText(productName, W - 76, 130);
+          // تدرّج سينمائي ناعم لدمج الكتابة بدون صناديق تقليدية
+          const gBottom = ctx.createLinearGradient(0, H * 0.55, 0, H);
+          gBottom.addColorStop(0, "rgba(0,0,0,0)");
+          gBottom.addColorStop(1, "rgba(4,6,12,0.88)");
+          ctx.fillStyle = gBottom;
+          ctx.fillRect(0, H * 0.55, W, H * 0.45);
 
-          ctx.fillStyle = "#38bdf8";
-          drawRoundedRect(ctx, W - 490, H * 0.71, 414, 62, 31);
-          ctx.fill();
-          ctx.fillStyle = "#06131d";
-          ctx.font = "700 30px Tahoma, Arial, sans-serif";
+          const gTop = ctx.createLinearGradient(0, 0, 0, H * 0.2);
+          gTop.addColorStop(0, "rgba(4,6,12,0.55)");
+          gTop.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = gTop;
+          ctx.fillRect(0, 0, W, H * 0.2);
+
+          // اسم المنتج في الأعلى بخط أنيق
+          if (productName) {
+            ctx.direction = "rtl";
+            ctx.textAlign = "center";
+            ctx.fillStyle = "rgba(255,255,255,0.88)";
+            ctx.font = "600 36px Cairo, Tahoma, sans-serif";
+            ctx.fillText(productName, W / 2, 118);
+          }
+
+          // ظهور النص تدريجياً
+          const textAlpha = Math.min(1, f / 12) * (f > total - 10 ? (total - f) / 10 : 1);
+          const lift = (1 - Math.min(1, f / 14)) * 28;
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, textAlpha);
+          ctx.direction = "rtl";
           ctx.textAlign = "center";
-          ctx.fillText(scene.badge, W - 283, H * 0.71 + 42);
 
-          ctx.fillStyle = "rgba(10, 16, 28, 0.88)";
-          drawRoundedRect(ctx, 70, H * 0.76, W - 140, 290, 32);
-          ctx.fill();
+          // خط ذهبي رفيع بدل الشارة الزرقاء
+          ctx.fillStyle = "#d4af37";
+          ctx.fillRect(W / 2 - 54, H - 430 + lift, 108, 4);
 
-          ctx.direction = "rtl";
-          ctx.textAlign = "right";
-          ctx.fillStyle = "#f8fafc";
-          ctx.font = "600 46px Tahoma, Arial, sans-serif";
-          const lines = wrapArabicLines(ctx, scene.line, W - 220).slice(0, 4);
+          ctx.font = "700 28px Cairo, Tahoma, sans-serif";
+          ctx.fillText(sc.badge, W / 2, H - 380 + lift);
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "800 54px Cairo, Tahoma, sans-serif";
+          const lines = wrapArabicLines(ctx, sc.line, W - 160).slice(0, 3);
           lines.forEach((line, idx) => {
-            ctx.fillText(line, W - 110, H * 0.76 + 72 + idx * 58);
+            ctx.fillText(line, W / 2, H - 295 + lift + idx * 72);
           });
 
-          if (priceText) {
-            ctx.fillStyle = "#22c55e";
-            ctx.font = "700 38px Tahoma, Arial, sans-serif";
-            ctx.fillText(`السعر: ${priceText}`, W - 110, H - 105);
+          // السعر في المشهد الأخير فقط
+          if (priceText && s === scenesState.length - 1) {
+            ctx.fillStyle = "#d4af37";
+            ctx.font = "700 42px Cairo, Tahoma, sans-serif";
+            ctx.fillText(priceText, W / 2, H - 96 + lift);
           }
+
+          ctx.restore();
 
           await new Promise((r) => setTimeout(r, 1000 / fps));
         }
       }
 
+      if (audioEl) audioEl.pause();
       recorder.stop();
-      await recorderDone;
+      await done;
 
-      const blob = new Blob(chunks, { type: supportedMime });
+      const blob = new Blob(chunks, { type: mime });
       const url = URL.createObjectURL(blob);
-
       els.videoPreview.src = url;
       els.videoPreview.style.display = "block";
       els.downloadVideoLink.href = url;
       els.downloadVideoLink.style.display = "inline-flex";
-
       els.renderVideoBtn.disabled = false;
-      setStatus("تم إنشاء الفيديو بنجاح؛ يمكنك تشغيله أو تحميله.", "ok");
+      setStatus("تم إخراج الفيديو السينمائي بنجاح!", "ok");
     }
 
-    els.renderVideoBtn.addEventListener("click", renderProductVideo);
-
-    generateLocalFallback();
+    els.renderVideoBtn.addEventListener("click", renderLuxuryVideo);
+    seedDefaultScenes();
   </script>
 </body>
 </html>
